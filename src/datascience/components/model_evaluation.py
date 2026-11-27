@@ -12,10 +12,9 @@ from src.datascience.constants import *
 from src.datascience.utils.common import read_yaml, create_directories,save_json
 
 #import os
-#os.environ["MLFLOW_TRACKING_URI"]="https://dagshub.com/krishnaik06/datascienceproject.mlflow"
-#os.environ["MLFLOW_TRACKING_USERNAME"]="krishnaik06"
-#os.environ["MLFLOW_TRACKING_PASSWORD"]="7104284f1bb44ece21e0e2adb4e36a250ae3251f"
-
+#os.environ["MLFLOW_TRACKING_URI"]="https://dagshub.com/ramadhanyahya16/datascienceproject.mlflow"
+#os.environ["MLFLOW_TRACKING_USERNAME"]="ramadhanyahya16"
+#os.environ["MLFLOW_TRACKING_PASSWORD"]="fd2786d39eb56b128e2c17e3bcfe402863c6ae6b"
 
 class ModelEvaluation:
     def __init__(self, config: ModelEvaluationConfig):
@@ -56,6 +55,7 @@ class ModelEvaluation:
             mlflow.log_metric("mae", mae)
 
 
+
             # Model registry does not work with file store
             if tracking_url_type_store != "file":
 
@@ -66,4 +66,3 @@ class ModelEvaluation:
                 mlflow.sklearn.log_model(model, "model", registered_model_name="ElasticnetModel")
             else:
                 mlflow.sklearn.log_model(model, "model")
-    
